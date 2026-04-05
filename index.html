@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hack AI's Heart – Prompt Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#F5C518;--purple:#7B35BF;--coral:#E8614A;--blue:#4A9FE8;--pink:#E86AAB;--teal:#4ACFBA;
+    --dark:#0B0914;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--dark) ;color:#f0eeff; font-family:'DM Sans',sans-serif;
+    min-height:100vh;overflow-x:hidden;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;
+    background:radial-gradient(ellipse 55% 45% at 5% 15%,rgba(123,53,191,.22) 0%,transparent 65%),
+                radial-gradient(ellipse 45% 55% at 95% 85%,rgba(74,159,232,.18) 0%,transparent 65%),
+                radial-gradient(ellipse 35% 35% at 55% 55%,rgba(245,197,24,.06) 0%,transparent 70%);
+    pointer-events:none;z-index:0;
+  }
+  nav{
+    position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+    padding:16px 40px;border-bottom:1px solid var(--border);backdrop-filter:blur(14px);
+    background:rgba(11,9,20,.7);
+  }
+  .nav-logo img{height:42px;width:auto;}
+  .nav-title{
+    font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2.5px;
+    text-transform:uppercase;color:rgba(240,238,255,.35);
+  }
+  .nav-right{display:flex;align-items:center;gap:10px;}
+  .nav-avatar{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;}
+  .nav-name{
+    font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--gold);
+  }
+  .hero{position:relative;z-index:1;text-align:center;padding:72px 20px 56px;}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(123,53,191,.18);
+    border:1px solid rgba(123,53,191,.35);color:rgba(240,238,255,.7);
+    font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:28px;
+    animation:fadeUp .6s ease both;
+  }
+  .hero h1{
+    font-family:'Syne',sans-serif;font-size:clamp(38px,7.5vw,88px);font-weight:800;line-height:1.02;
+    margin-bottom:20px;animation:fadeUp .65s ease .1s both;
+  }
+  .g1{background:linear-gradient(90deg,var(--gold),var(--coral));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .g2{background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero-sub{
+    font-size:clamp(14px,2vw,17px);color:rgba(240,238,255,.55);
+    max-width:560px;margin:0 auto 48px;line-height:1.75;animation:fadeUp .65s ease .2s both;
+  }
+  .jump-nav{
+    position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;
+    gap:10px;padding:0 20px 20px;animation:fadeUp .65s ease .3s both;
+  }
+  .jump-btn{
+    display:flex;align-items:center;gap:7px;padding:9px 20px;border-radius:30px;
+    border:1.5px solid var(--border);background:var(--card);
+    color:rgba(240,238,255,.6);font-family:'Syne',sans-serif;font-size:12px;
+    font-weight:700;cursor:pointer;text-decoration:none;transition:all .22s;
+    backdrop-filter:blur(10px);
+  }
+  .jump-btn:hover{border-color:rgba(255,255,255,.25);color:#fff;transform:translateY(-2px);}
+  .jump-btn.js{border-color:rgba(245,197,24,.4);color:var(--gold);}
+  .jump-btn.jc{border-color:rgba(232,106,171,.4);color:var(--pink);}
+  .jump-btn.jf{border-color:rgba(74,159,232,.4);color:var(--blue);}
+  .jump-btn.ju{border-color:rgba(123,53,191,.4);color:#c084fc;}
+  .page-section{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:72px 24px 20px;}
+  .sec-header{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+  .sec-pill{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:20px;
+    font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;flex-shrink:0;
+  }
+  .pill-s{background:linear-gradient(135deg,var(--gold),var(--coral));color:#fff;}
+  .pill-c{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;}
+  .pill-f{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;}
+  .pill-u{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;}
+  .sec-title{
+    font-family:'Syne',sans-serif;font-size:clamp(22px,3.5vw,32px);font-weight:800;margin-bottom:10px;
+  }
+  .sec-desc{
+    color:rgba(240,238,255,.45);font-size:14px;line-height:1.7;margin-bottom:36px;max-width:600px;
+  }
+  .prompt-stack{display:flex;flex-direction:column;gap:22px;}
+  .pcard{
+    background:var(--card);border:1.5px solid var(--border);border-radius:20px;
+    overflow:hidden;backdrop-filter:blur(14px);
+    transition:border-color .25s,transform .25s,box-shadow .25s;
+  }
+  .pcard:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.4);}
+  .pcard-top{height:3px;width:100%;}
+  .top-s{background:linear-gradient(90deg,var(--gold),var(--coral));}
+  .top-c{background:linear-gradient(90deg,var(--pink),var(--purple));}
+  .top-f{background:linear-gradient(90deg,var(--blue),var(--teal));}
+  .top-u{background:linear-gradient(90deg,var(--purple),var(--blue));}
+  .pcard-body{padding:26px 28px;}
+  .use-case-block{
+    display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;margin-bottom:22px;
+  }
+  .use-icon{font-size:24px;flex-shrink:0;margin-top:2px;}
+  .use-label{
+    font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;color:rgba(240,238,255,.3);margin-bottom:5px;
+  }
+  .use-text{font-size:14.5px;font-weight:500;color:rgba(240,238,255,.88);line-height:1.55;}
+  .pcard-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .pcard-num{
+    font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;opacity:.35;flex-shrink:0;
+  }
+  .pcard-title{
+    font-family:'Syne',sans-serif;font-size:18px;font-weight:800;flex:1;
+  }
+  .prompt-box{
+    background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.07);
+    border-radius:14px;padding:18px 20px;font-size:13.5px;line-height:1.85;
+    color:rgba(240,238,255,.78);white-space:pre-wrap;word-break:break-word;
+    margin-bottom:16px;font-family:'DM Sans',sans-serif;
+  }
+  .bracket{color:var(--gold);font-weight:500;}
+  .copy-row{display:flex;align-items:center;gap:12px;}
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:12px;
+    border:none;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.4px;
+    cursor:pointer;transition:all .2s;flex-shrink:0;
+  }
+  .btn-s{background:linear-gradient(135deg,var(--gold),var(--coral));color:#fff;}
+  .btn-c{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;}
+  .btn-f{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;}
+  .btn-u{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;}
+  .copy-btn:hover{opacity:.85;transform:scale(.97);}
+  .copy-btn.copied{background:linear-gradient(135deg,#22c55e,#16a34a)!important;}
+  .copy-hint{font-size:12px;color:rgba(240,238,255,.3);font-style:italic;}
+  .tool-guide-section{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:80px 24px 20px;}
+  .tg-header{text-align:center;margin-bottom:48px;}
+  .tg-header h2{
+    font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,38px);
+    font-weight:800;margin-bottom:10px;
+  }
+  .tg-header p{
+    color:rgba(240,238,255,.45);font-size:15px;line-height:1.7;
+    max-width:560px;margin:0 auto;
+  }
+  .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;}
+  .tool-card{
+    background:var(--card);border:1.5px solid var(--border);border-radius:20px;
+    padding:26px;backdrop-filter:blur(14px);
+    transition:transform .25s,border-color .25s;
+  }
+  .tool-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18);}
+  .tool-card-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .tool-logo-wrap{
+    width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
+    justify-content:center;font-size:26px;flex-shrink:0;
+  }
+  .tool-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;}
+  .tool-tagline{font-size:12px;color:rgba(240,238,255,.4);margin-top:2px;}
+  .best-for-label{
+    font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;color:rgba(240,238,255,.3);margin-bottom:8px;
+  }
+  .use-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{
+    padding:4px 10px;border-radius:8px;font-size:11px;font-weight:500;
+    border:1px solid var(--border);background:rgba(255,255,255,.05);
+    color:rgba(240,238,255,.65);
+  }
+  .tools-try-section{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:80px 24px 20px;}
+  .tt-header{text-align:center;margin-bottom:48px;}
+  .tt-header h2{
+    font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,38px);
+    font-weight:800;margin-bottom:10px;
+  }
+  .tt-header p{color:rgba(240,238,255,.45);font-size:15px;max-width:520px;margin:0 auto;line-height:1.7;}
+  .tools-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+  .tl-card{
+    display:flex;align-items:center;gap:16px;background:var(--card);
+    border:1.5px solid var(--border);border-radius:16px;padding:18px 20px;
+    backdrop-filter:blur(14px);transition:transform .22s,border-color .22s;
+    text-decoration:none;color:inherit;
+  }
+  .tl-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);}
+  .tl-icon{
+    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;
+    justify-content:center;font-size:22px;flex-shrink:0;
+  }
+  .tl-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:3px;}
+  .tl-desc{font-size:12px;color:rgba(240,238,255,.4);line-height:1.5;}
+  .tl-badge{
+    margin-left:auto;flex-shrink:0;font-size:10px;font-weight:700;
+    font-family:'Syne',sans-serif;letter-spacing:1px;text-transform:uppercase;
+    padding:3px 8px;border-radius:6px;
+  }
+  .badge-free{background:rgba(74,207,186,.15);color:var(--teal);border:1px solid rgba(74,207,186,.3);}
+  .badge-paid{background:rgba(245,197,24,.12);color:var(--gold);border:1px solid rgba(245,197,24,.25);}
+  .badge-both{background:rgba(74,159,232,.12);color:var(--blue);border:1px solid rgba(74,159,232,.25);}
+  .crisp-section{position:relative;z-index:1;max-width:940px;margin:48px auto 0;padding:0 24px;}
+  .crisp-box{
+    background:linear-gradient(135deg,rgba(123,53,191,.12),rgba(74,159,232,.12));
+    border:1.5px solid rgba(123,53,191,.28);border-radius:22px;padding:36px 32px;text-align:center;
+  }
+  .crisp-box h3{
+    font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;
+    text-transform:uppercase;color:var(--blue);margin-bottom:6px;
+  }
+  .crisp-box p{color:rgba(240,238,255,.4);font-size:13px;margin-bottom:28px;}
+  .crisp-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+  .ci{display:flex;flex-direction:column;align-items:center;gap:5px;}
+  .cl{
+    font-family:'Syne',sans-serif;font-size:36px;font-weight:800;
+    background:linear-gradient(135deg,var(--gold),var(--coral),var(--pink),var(--blue));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .cw{font-size:10px;color:rgba(240,238,255,.4);text-transform:uppercase;letter-spacing:1.5px;}
+  .csep{font-family:'Syne',sans-serif;font-size:28px;font-weight:300;color:rgba(255,255,255,.12);align-self:center;padding-bottom:18px;}
+  .sec-divider{position:relative;z-index:1;max-width:940px;margin:64px auto 0;padding:0 24px;}
+  .sec-divider hr{border:none;border-top:1px solid var(--border);}
+  .footer{position:relative;z-index:1;text-align:center;padding:56px 20px 40px;margin-top:80px;border-top:1px solid var(--border);}
+  .footer .flogo{height:56px;margin-bottom:16px;filter:drop-shadow(0 0 20px rgba(123,53,191,.4));}
+  .footer-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;}
+  .footer p{font-size:12px;color:rgba(240,238,255,.25);}
+  .footer-social a{margin:0 8px;color:#fff;font-size:14px;transition:opacity .2s;}
+  .footer-social a:hover{opacity:.8;}
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#22c55e;color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+    padding:12px 28px;border-radius:30px;opacity:0;transition:all .3s;z-index:9999;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  /* ==== NEW: Prompt Playground ==== */
+  .placeholder-form{
+    margin-top:12px;display:flex;flex-direction:column;gap:8px;background:var(--card);
+    border:1px solid var(--border);border-radius:12px;padding:12px;
+  }
+  .placeholder-form label{
+    font-family:'DM Sans',sans-serif;color:rgba(240,238,255,.7);font-size:13px;display:flex;flex-direction:column;
+  }
+  .placeholder-form input[type="text"]{
+    margin-top:4px;padding:6px 8px;border:1px solid var(--border);
+    border-radius:6px;background:rgba(255,255,255,.05);color:rgba(240,238,255,.9);font-size:13px;
+  }
+  .placeholder-form .gen-btn{
+    margin-top:6px;padding:8px 12px;border:none;border-radius:8px;
+    background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;cursor:pointer;
+    font-family:'Syne',sans-serif;font-weight:700;font-size:12px;transition:opacity .2s;
+  }
+  .placeholder-form .gen-btn:hover{opacity:.85;}
+  .generated-prompt{
+    margin-top:12px;background:rgba(0,0,0,.3);border:1px solid var(--border);
+    border-radius:10px;padding:10px;color:rgba(240,238,255,.9);font-family:'DM Sans',sans-serif;
+    white-space:pre-wrap;
+  }
+  .filled{font-weight:700;color:var(--gold);}
+  .mock-output{
+    margin-top:8px;background:rgba(0,0,0,.2);border-left:3px solid var(--gold);
+    padding:8px;font-family:'DM Sans',sans-serif;color:rgba(240,238,255,.85);font-size:13px;
+  }
+  /* ==== NEW: PDF SECTION ==== */
+  .pdf-section{margin:40px auto;max-width:940px;padding:0 24px;}
+  .pdf-section h2{
+    font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,38px);
+    font-weight:800;margin-bottom:20px;text-align:center;color:#fff;
+  }
+  /* ==== NEW: ANNOUNCEMENT ==== */
+  .announcement{
+    text-align:center;background:linear-gradient(135deg,var(--gold),var(--coral));
+    color:#fff;padding:40px 20px;border-radius:20px;margin:60px auto;
+    max-width:860px;
+  }
+  .announcement h2{
+    font-family:'Syne',sans-serif;font-size:clamp(28px,5vw,40px);
+    font-weight:800;color:#fff;
+  }
+  .announcement p{
+    font-size:clamp(14px,2vw,18px);color:rgba(255,255,255,.9);margin-top:12px;
+  }
+  .announcement input{
+    padding:10px 14px;border:1px solid var(--border);border-radius:8px;
+    background:rgba(255,255,255,.07);color:#fff;font-size:14px;
+  }
+  .announcement button{
+    padding:10px 20px;border:none;border-radius:8px;
+    background:linear-gradient(135deg,var(--gold),var(--coral));color:#fff;
+    font-weight:700;cursor:pointer;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+  @media(max-width:600px){
+    nav{padding:12px 16px;}.nav-title{display:none;}.pcard-body{padding:18px;}.crisp-row{gap:4px;}.cl{font-size:26px;}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">✓ Prompt copied!</div>
+
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🔥 Elevated Minds Network · Webinar Edition</div>
+  <h1><span class="g1">Hack AI's</span><br><span class="g2">Heart</span></h1>
+  <p class="hero-sub">Your complete prompt library from the webinar. Find your use case, copy the prompt, fill in the brackets, and hit enter. That's it.</p>
+</section>
+
+<!-- JUMP NAV -->
+<div class="jump-nav">
+  <a href="#guide" class="jump-btn">🧭 Right AI for the Task</a>
+  <a href="#students" class="jump-btn js">🎓 Students</a>
+  <a href="#creators" class="jump-btn jc">🎨 Creators</a>
+  <a href="#founders" class="jump-btn jf">🚀 Founders</a>
+  <a href="#universal" class="jump-btn ju">🌐 Universal</a>
+  <a href="#tools" class="jump-btn">⚡ AI Tools to Try</a>
+</div>
+
+<!-- CRISP -->
+<div class="crisp-section">
+  <div class="crisp-box">
+    <h3>The C‑R‑I‑S‑P Framework</h3>
+    <p>Every great prompt follows this structure. Master it and the AI does exactly what you want.</p>
+    <div class="crisp-row">
+      <div class="ci"><span class="cl">C</span><span class="cw">Context</span></div><span class="csep">·</span>
+      <div class="ci"><span class="cl">R</span><span class="cw">Role</span></div><span class="csep">·</span>
+      <div class="ci"><span class="cl">I</span><span class="cw">Input</span></div><span class="csep">·</span>
+      <div class="ci"><span class="cl">S</span><span class="cw">Steps</span></div><span class="csep">·</span>
+      <div class="ci"><span class="cl">P</span><span class="cw">Perfect Output</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF REFERENCE (optional) -->
+<div class="pdf-section">
+  <h2>Reference PDF (optional)</h2>
+  <!-- Replace YOUR_PDF_URL_HERE with the direct link to your PDF (e.g., /assets/AI_Prompt_Library.pdf) -->
+  <iframe src="/Media/HACK AI’S HEART WEBINAR PDF.pdf" width="100%" height="600px" style="border:none;border-radius:12px;"></iframe>
+</div>
+
+<!-- ═══ AI TOOL GUIDE ═══ -->
+<div class="tool-guide-section" id="guide">
+  <div class="tg-header">
+    <h2>🧭 Which AI Should You Use?</h2>
+    <p>Not all AI tools are equal. Here's your cheat sheet — match the right model to the right task.</p>
+  </div>
+  <div class="tool-grid">
+    <!-- –– (tool cards unchanged) –– -->
+    <div class="tool-card">
+      <div class="tool-card-top"><div class="tool-logo-wrap" style="background:rgba(16,163,127,.15);">🤖</div><div><div class="tool-name">ChatGPT</div><div class="tool-tagline">by OpenAI · Most popular</div></div></div>
+      <div class="best-for-label">Best For</div>
+      <div class="use-chips"><span class="chip">Brainstorming</span><span class="chip">Writing drafts</span><span class="chip">General Q&A</span><span class="chip">Coding help</span><span class="chip">Marketing copy</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-top"><div class="tool-logo-wrap" style="background:rgba(205,133,63,.15);">🧡</div><div><div class="tool-name">Claude</div><div class="tool-tagline">by Anthropic · Best for writing</div></div></div>
+      <div class="best-for-label">Best For</div>
+      <div class="use-chips"><span class="chip">Long-form content</span><span class="chip">Creative writing</span><span class="chip">Document analysis</span><span class="chip">Brand voice</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-top"><div class="tool-logo-wrap" style="background:rgba(66,133,244,.15);">✨</div><div><div class="tool-name">Gemini</div><div class="tool-tagline">by Google · Best for research</div></div></div>
+      <div class="best-for-label">Best For</div>
+      <div class="use-chips"><span class="chip">Long documents</span><span class="chip">Market analysis</span><span class="chip">Google Workspace</span><span class="chip">Multi‑modal</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-top"><div class="tool-logo-wrap" style="background:rgba(255,91,0,.15);">🔍</div><div><div class="tool-name">Perplexity</div><div class="tool-tagline">AI‑powered search</div></div></div>
+      <div class="best-for-label">Best For</div>
+      <div class="use-chips"><span class="chip">Real‑time research</span><span class="chip">Cited sources</span><span class="chip">Fact‑checking</span><span class="chip">Exam prep</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-top"><div class="tool-logo-wrap" style="background:rgba(0,200,255,.12);">🎙️</div><div><div class="tool-name">NotebookLM</div><div class="tool-tagline">by Google · Study companion</div></div></div>
+      <div class="best-for-label">Best For</div>
+      <div class="use-chips"><span class="chip">Studying your notes</span><span class="chip">Podcast from PDFs</span><span class="chip">Exam summaries</span></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-top"><div class="tool-logo-wrap" style="background:rgba(255,199,0,.12);">⚡</div><div><div class="tool-name">Grok</div><div class="tool-tagline">by xAI · Bold & creative</div></div></div>
+      <div class="best-for-label">Best For</div>
+      <div class="use-chips"><span class="chip">Creative ideas</span><span class="chip">X/Twitter content</span><span class="chip">Startup strategy</span><span class="chip">Bold takes</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-divider"><hr></div>
+
+<!-- ═══ STUDENTS ═══ -->
+<div class="page-section" id="students">
+  <div class="sec-header"><span class="sec-pill pill-s">🎓 Students</span></div>
+  <div class="sec-title">Students & Graduates</div>
+  <p class="sec-desc">Use these prompts to study smarter, ace exams, and write killer essays — not harder.</p>
+  <div class="prompt-stack">
+
+    <div class="pcard"><div class="pcard-top top-s"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">📚</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Sitting on a pile of messy lecture notes and need a clean, ready‑to‑revise cheat‑sheet before an exam — fast.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">01</span><span class="pcard-title">Study‑Guide Transformer</span></div>
+      <div class="prompt-box" id="ps1">Context: I'm a <span class="bracket">[year]</span> student studying <span class="bracket">[subject]</span>.
+Role: Act as a concise study‑guide writer.
+Intent: Turn my messy lecture notes into a clear study guide.
+Task: Produce a 5‑bullet list, each ≤ 12 words, with the key term bolded.
+Format: Plain text.
+
+<span class="bracket">[Paste your raw notes here]</span></div>
+      <div class="copy-row"><button class="copy-btn btn-s" onclick="copyPrompt('ps1',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--gold)">[brackets]</span> before pasting into ChatGPT, Claude or Gemini</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-s"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">📅</span><div><div class="use-label">Use this if you are…</div><div class="use-text">A few days away from an exam with no study plan and need a full schedule plus practice questions generated in seconds.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">02</span><span class="pcard-title">Exam‑Prep Coach</span></div>
+      <div class="prompt-box" id="ps2">Context: I have a <span class="bracket">[subject]</span> exam in <span class="bracket">[X]</span> days.
+Role: University professor who wants me to ace it.
+Intent: Create a focused study schedule + practice questions.
+Task: Build a 3‑day plan (hours per day) and 5 multiple‑choice questions with answers.
+Format: Table — Day | Hours | Focus Topic | Question | Answer</div>
+      <div class="copy-row"><button class="copy-btn btn-s" onclick="copyPrompt('ps2',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--gold)">[brackets]</span> before pasting into ChatGPT, Claude or Gemini</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-s"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">✍️</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Staring at a blank page with an essay deadline looming and need a strong, structured outline that a professor will love.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">03</span><span class="pcard-title">Essay Architect</span></div>
+      <div class="prompt-box" id="ps3">Context: I must write a <span class="bracket">[word‑count]</span> essay on "<span class="bracket">[topic]</span>".
+Role: Experienced writing coach.
+Intent: Give me a structured outline that a professor would love.
+Task: Provide (1) thesis statement, (2) three main arguments with one supporting fact each, (3) a concluding sentence.
+Format: Numbered outline.</div>
+      <div class="copy-row"><button class="copy-btn btn-s" onclick="copyPrompt('ps3',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--gold)">[brackets]</span> before pasting into ChatGPT, Claude or Gemini</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-s"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🤯</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Completely lost on a complex concept and need it explained with real‑world analogies that actually stick in your brain.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">04</span><span class="pcard-title">Concept Simplifier</span></div>
+      <div class="prompt-box" id="ps4">Context: I'm struggling with <span class="bracket">[complex concept]</span>.
+Role: Friendly tutor who explains to a 12‑year‑old.
+Intent: Break the idea into three everyday analogies.
+Task: Write three analogies, each ≤ 30 words, followed by a one‑sentence summary.
+Format: Plain text.</div>
+      <div class="copy-row"><button class="copy-btn btn-s" onclick="copyPrompt('ps4',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--gold)">[brackets]</span> before pasting into ChatGPT, Claude or Gemini</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-s"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🔬</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Writing a research paper and need five credible sources with key takeaways — without spending hours on Google Scholar.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">05</span><span class="pcard-title">Research Assistant</span></div>
+      <div class="prompt-box" id="ps5">Context: I'm writing a paper on <span class="bracket">[topic]</span> for a <span class="bracket">[field]</span> class.
+Role: Research librarian.
+Intent: Find five credible sources and give a one‑sentence key point from each.
+Task: List them in APA style with a brief takeaway.
+Format: Bulleted list.</div>
+      <div class="copy-row"><button class="copy-btn btn-s" onclick="copyPrompt('ps5',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--gold)">[brackets]</span> before pasting into Perplexity or ChatGPT</span></div>
+    </div></div>
+
+  </div>
+</div>
+
+<div class="sec-divider"><hr></div>
+
+<!-- ═══ CREATORS ═══ -->
+<div class="page-section" id="creators">
+  <div class="sec-header"><span class="sec-pill pill-c">🎨 Creators</span></div>
+  <div class="sec-title">Content Creators & Creatives</div>
+  <p class="sec-desc">Prompts for scaling your content, building your brand, and dominating your niche on social media.</p>
+  <div class="prompt-stack">
+
+    <div class="pcard"><div class="pcard-top top-c"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🗓️</span><div><div class="use-label">Use this if you are…</div><div class="use-text">A creator who wants 30 days of Instagram posts planned and ready to schedule — all in one go.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">01</span><span class="pcard-title">30‑Day Content Calendar</span></div>
+      <div class="prompt-box" id="pc1">Context: I run a <span class="bracket">[niche]</span> Instagram account with <span class="bracket">[follower‑count]</span> followers.
+Role: Social‑media strategist.
+Intent: Plan a month’s worth of posts that keep engagement high.
+Task: Create a calendar (date, post type, hook, CTA, suggested hashtags).
+Format: Table (30 rows).</div>
+      <div class="copy-row"><button class="copy-btn btn-c" onclick="copyPrompt('pc1',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--pink)">[brackets]</span> before pasting into ChatGPT or Claude</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-c"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">✏️</span><div><div class="use-label">Use this if you are…</div><div class="use-text">About to post a Reel and need 5 ready‑to‑test captions that drive comments, saves, and shares.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">02</span><span class="pcard-title">Caption Generator</span></div>
+      <div class="prompt-box" id="pc2">Context: I'm posting a Reel about <span class="bracket">[topic]</span>.
+Role: Witty copywriter.
+Intent: Write 5 caption variations that drive comments.
+Task: Each caption ≤ 140 characters, include 2 emojis and a CTA ("What do you think?").
+Format: Numbered list.</div>
+      <div class="copy-row"><button class="copy-btn btn-c" onclick="copyPrompt('pc2',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--pink)">[brackets]</span> before pasting into ChatGPT or Claude</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-c"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🎬</span><div><div class="use-label">Use this if you are…</div><div class="use-text">About to record a YouTube video and want a professional script with timestamps, B‑roll cues, and a subscribe CTA built in.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">03</span><span class="pcard-title">YouTube Script Builder</span></div>
+      <div class="prompt-box" id="pc3">Context: I'm creating an 8‑minute YouTube video on "<span class="bracket">[topic]</span>".
+Role: Professional video scriptwriter.
+Intent: Produce a script with intro, three main points, and a strong outro.
+Task: Include timestamps, suggested B‑roll ideas, and a CTA to subscribe.
+Format: Markdown script.</div>
+      <div class="copy-row"><button class="copy-btn btn-c" onclick="copyPrompt('pc3',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--pink)">[brackets]</span> before pasting into Claude or ChatGPT</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-c"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">💡</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Completely stuck on content ideas and need a menu of 10 fresh topics you can start creating from today.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">04</span><span class="pcard-title">Idea Brainstormer</span></div>
+      <div class="prompt-box" id="pc4">Context: I need fresh concepts for a weekly <span class="bracket">[newsletter / podcast / YouTube channel]</span> about <span class="bracket">[your niche]</span>.
+Role: Creative ideation partner.
+Intent: Generate 10 distinct theme ideas (one‑sentence each).
+Task: List them with a brief hook phrase.
+Format: Bulleted list.</div>
+      <div class="copy-row"><button class="copy-btn btn-c" onclick="copyPrompt('pc4',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--pink)">[brackets]</span> before pasting into ChatGPT, Grok or Claude</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-c"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🎙️</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Rebranding or refining your tagline and want 3 on‑point alternatives that perfectly match your brand's unique voice.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">05</span><span class="pcard-title">Brand‑Voice Refiner</span></div>
+      <div class="prompt-box" id="pc5">Context: My brand voice is "<span class="bracket">[describe your vibe e.g. playful‑professional with a tech‑romance feel]</span>".
+Role: Voice‑coach.
+Intent: Rewrite the following tagline to fit that tone: "<span class="bracket">[original tagline]</span>".
+Task: Provide 3 alternatives, each ≤ 20 words, with a motif that matches my brand.
+Format: Numbered list.</div>
+      <div class="copy-row"><button class="copy-btn btn-c" onclick="copyPrompt('pc5',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--pink)">[brackets]</span> before pasting into Claude — best for brand voice</span></div>
+    </div></div>
+
+  </div>
+</div>
+
+<div class="sec-divider"><hr></div>
+
+<!-- ═══ FOUNDERS ═══ -->
+<div class="page-section" id="founders">
+  <div class="sec-header"><span class="sec-pill pill-f">🚀 Founders</span></div>
+  <div class="sec-title">Startup Founders & Entrepreneurs</div>
+  <p class="sec-desc">Prompts for pitching investors, converting visitors, and building your AI‑powered business from the ground up.</p>
+  <div class="prompt-stack">
+
+    <div class="pcard"><div class="pcard-top top-f"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">💌</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Cold emailing VCs or angels and need a 150‑word email powerful enough to get a reply and a 15‑minute call booked.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">01</span><span class="pcard-title">Investor Email Warm‑Up</span></div>
+      <div class="prompt-box" id="pf1">Context: My SaaS, <span class="bracket">[product‑name]</span>, helps <span class="bracket">[target customer]</span> do <span class="bracket">[key benefit]</span>.
+Role: Founder who has raised $10M+.
+Intent: Draft a 150‑word cold email that gets a reply from early‑stage VCs.
+Task: Include a compelling hook, a concise value statement, and a clear ask for a 15‑minute call.
+Format: Plain text email.</div>
+      <div class="copy-row"><button class="copy-btn btn-f" onclick="copyPrompt('pf1',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--blue)">[brackets]</span> before pasting into ChatGPT or Claude</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-f"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🖥️</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Building a landing page and need conversion‑focused copy — headline, sub‑headline, benefit bullets, and a CTA — written in minutes.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">02</span><span class="pcard-title">Landing Page Copy Sprint</span></div>
+      <div class="prompt-box" id="pf2">Context: Landing page for <span class="bracket">[product name]</span>, a <span class="bracket">[brief description]</span> for <span class="bracket">[target audience]</span>.
+Role: Conversion copywriter.
+Intent: Write the headline, sub‑headline, three benefit bullets, and a CTA button copy.
+Task: Keep each line ≤ 12 words, focus on ROI.
+Format: Markdown.</div>
+      <div class="copy-row"><button class="copy-btn btn-f" onclick="copyPrompt('pf2',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--blue)">[brackets]</span> before pasting into Claude — best for copy</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-f"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🎯</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Trying to understand your ideal customer deeply — their real pain, goals, and the trigger that finally makes them buy.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">03</span><span class="pcard-title">Customer Persona Builder</span></div>
+      <div class="prompt-box" id="pf3">Context: My target market is "<span class="bracket">[describe your target audience]</span>".
+Role: Market‑research analyst.
+Intent: Create three detailed personas (name, age, job, pain, goal, buying trigger).
+Task: Provide each persona in a short paragraph.
+Format: Plain text.</div>
+      <div class="copy-row"><button class="copy-btn btn-f" onclick="copyPrompt('pf3',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--blue)">[brackets]</span> before pasting into ChatGPT or Gemini</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-f"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">💰</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Structuring your SaaS pricing page and need three psychologically optimised tiers that maximise plan upgrades.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">04</span><span class="pcard-title">Pricing‑Tier Planner</span></div>
+      <div class="prompt-box" id="pf4">Context: SaaS product currently priced at <span class="bracket">[your base price]</span>/mo.
+Role: Pricing strategist.
+Intent: Propose three tiered plans (Basic, Pro, Enterprise) with feature lists and psychological pricing.
+Task: Show each tier name, price, 3‑to‑5 key features, and a tagline.
+Format: Table.</div>
+      <div class="copy-row"><button class="copy-btn btn-f" onclick="copyPrompt('pf4',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--blue)}>[brackets]</span> before pasting into ChatGPT or Claude</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-f"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🤖</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Ready to build a repeatable AI “employee” that fetches market news, summarises it, and delivers daily actionable insights.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">05</span><span class="pcard-title">AI‑Employee Blueprint</span></div>
+      <div class="prompt-box" id="pf5">Context: I want an AI “research assistant” for my <span class="bracket">[type of business]</span>.
+Role: Prompt‑engineering consultant.
+Intent: Write a system prompt and a daily task prompt that let the AI fetch market news, summarise it, and suggest actionable insights.
+Task: Provide (1) System prompt, (2) Daily task prompt, (3) Example output (short bullet list).
+Format: Code blocks.</div>
+      <div class="copy-row"><button class="copy-btn btn-f" onclick="copyPrompt('pf5',this)">📋 Copy Prompt</button><span class="copy-hint">Fill in the <span style="color:var(--blue)">[brackets]</span> before pasting into Claude or ChatGPT</span></div>
+    </div></div>
+
+  </div>
+</div>
+
+<div class="sec-divider"><hr></div>
+
+<!-- ═══ UNIVERSAL ═══ -->
+<div class="page-section" id="universal">
+  <div class="sec-header"><span class="sec-pill pill-u">🌐 Universal</span></div>
+  <div class="sec-title">Universal Prompt Toolbox</div>
+  <p class="sec-desc">These meta‑prompts work for anyone. Use them to make every other prompt sharper, faster, and more powerful.</p>
+  <div class="prompt-stack">
+
+    <div class="pcard"><div class="pcard-top top-u"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🔧</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Getting weak, vague or off‑topic answers and want to fix your original prompt so the next response is exactly what you need.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">01</span><span class="pcard-title">Prompt Improver</span></div>
+      <div class="prompt-box" id="pu1">Context: I received this output from the model: "<span class="bracket">[paste the AI answer here]</span>".
+Role: Prompt‑refinement expert.
+Intent: Help me rewrite my original prompt so the next output is more accurate.
+Task: Show (1) the original prompt, (2) an improved version, (3) a one‑sentence note on why the change matters.
+Format: Code block with headings.</div>
+      <div class="copy-row"><button class="copy-btn btn-u" onclick="copyPrompt('pu1',this)">📋 Copy Prompt</button><span class="copy-hint">Works on any AI — ChatGPT, Claude, Gemini</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-u"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">⚡</span><div><div class="use-label">Use this if you are…</div><div class="use-text">In a hurry and want the fastest possible way to get a great response — works with every AI model, every time.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">02</span><span class="pcard-title">Clarity‑Loop Template</span></div>
+      <div class="prompt-box" id="pu2">Act as a <span class="bracket">[ROLE]</span>.
+Help me <span class="bracket">[TASK]</span>.
+Context: <span class="bracket">[DETAILS]</span>.
+Deliver in <span class="bracket">[FORMAT]</span>.
+Tone: <span class="bracket">[STYLE]</span>.</div>
+      <div class="copy-row"><button class="copy-btn btn-u" onclick="copyPrompt('pu2',this)">📋 Copy Prompt</button><span class="copy-hint">The universal one‑liner — memorise this above all others</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-u"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">📄</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Uploading a PDF or document and want to pull out the most relevant section on a specific topic instantly.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">03</span><span class="pcard-title">RAG‑Ready Retrieval Prompt</span></div>
+      <div class="prompt-box" id="pu3">Context: I have a PDF titled "<span class="bracket">[doc‑title]</span>".
+Role: Knowledge‑retrieval assistant.
+Intent: Find the most relevant passage about "<span class="bracket">[topic]</span>".
+Task: Return the exact sentence(s) and a one‑sentence summary.
+Format: Quote block + summary.</div>
+      <div class="copy-row"><button class="copy-btn btn-u" onclick="copyPrompt('pu3',this)">📋 Copy Prompt</button><span class="copy-hint">Best used with Claude or Gemini for document uploads</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-u"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🔄</span><div><div class="use-label">Use this if you are…</div><div class="use-text">Having a vague idea and need the AI to reverse‑engineer it into a complete, structured, ready‑to‑use prompt for you.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">04</span><span class="pcard-title">Reverse Prompt Generator</span></div>
+      <div class="prompt-box" id="pu4">Imagine you are an AI brainstorming partner.
+I will give you a vague idea: "<span class="bracket">[brief concept]</span>".
+Role: Reverse‑prompt generator.
+Intent: Turn my vague idea into a fully‑specified prompt (Context, Role, Intent, Task, Format).
+Task: Output the full prompt ready to paste.
+Format: Code block.</div>
+      <div class="copy-row"><button class="copy-btn btn-u" onclick="copyPrompt('pu4',this)">📋 Copy Prompt</button><span class="copy-hint">Works on any AI — great for when you don't know where to start</span></div>
+    </div></div>
+
+    <div class="pcard"><div class="pcard-top top-u"></div><div class="pcard-body">
+      <div class="use-case-block"><span class="use-icon">🛡️</span><div><div class="use-label">Use this if you are…</div><div class="use-text">About to publish AI‑generated marketing copy and want a quick ethics check to catch anything misleading before it goes live.</div></div></div>
+      <div class="pcard-header"><span class="pcard-num">05</span><span class="pcard-title">Ethics‑Check Guardrail</span></div>
+      <div class="prompt-box" id="pu5">Context: I'm about to publish AI‑generated copy for <span class="bracket">[your product/service]</span>.
+Role: Ethical reviewer.
+Intent: Identify any potentially deceptive or non‑compliant language.
+Task: List up to 3 issues and suggest safer phrasing for each.
+Format: Bullet list.</div>
+      <div class="copy-row"><button class="copy-btn btn-u" onclick="copyPrompt('pu5',this)">📋 Copy Prompt</button><span class="copy-hint">Run this before publishing any AI copy — always</span></div>
+    </div></div>
+
+  </div>
+</div>
+
+<div class="sec-divider"><hr></div>
+
+<!-- AI TOOLS TO TRY -->
+<div class="tools-try-section" id="tools">
+  <div class="tt-header">
+    <h2>⚡ AI Tools to Try Right Now</h2>
+    <p>Tools The Elevated James uses and recommends. Start free, upgrade when you're ready to go deeper.</p>
+  </div>
+  <div class="tools-list">
+    <a class="tl-card" href="https://chat.openai.com" target="_blank"><div class="tl-icon" style="background:rgba(16,163,127,.15);">🤖</div><div class="tl-info"><div class="tl-name">ChatGPT</div><div class="tl-desc">Best all‑rounder. Start every project here.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://claude.ai" target="_blank"><div class="tl-icon" style="background:rgba(205,133,63,.15);">🧡</div><div class="tl-info"><div class="tl-name">Claude</div><div class="tl-desc">Best for writing, brand voice & long docs.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://gemini.google.com" target="_blank"><div class="tl-icon" style="background:rgba(66,133,244,.15);">✨</div><div class="tl-info"><div class="tl-name">Gemini</div><div class="tl-desc">Best for research and Google Workspace.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://perplexity.ai" target="_blank"><div class="tl-icon" style="background:rgba(255,91,0,.15);">🔍</div><div class="tl-info"><div class="tl-name">Perplexity</div><div class="tl-desc">AI search with real sources. Great for students.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://notebooklm.google.com" target="_blank"><div class="tl-icon" style="background:rgba(0,200,255,.12);">🎙️</div><div class="tl-info"><div class="tl-name">NotebookLM</div><div class="tl-desc">Upload notes → AI podcast + exam summaries.</div></div><span class="tl-badge badge-free">Free</span></a>
+    <a class="tl-card" href="https://grok.com" target="_blank"><div class="tl-icon" style="background:rgba(255,199,0,.12);">⚡</div><div class="tl-info"><div class="tl-name">Grok</div><div class="tl-desc">Bold creative ideas & real‑time X/Twitter data.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://copilot.microsoft.com" target="_blank"><div class="tl-icon" style="background:rgba(0,120,212,.15);">🪟</div><div class="tl-info"><div class="tl-name">Microsoft Copilot</div><div class="tl-desc">Built into Word, Excel and Teams.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://www.midjourney.com" target="_blank"><div class="tl-icon" style="background:rgba(123,53,191,.15);">🎨</div><div class="tl-info"><div class="tl-name">Midjourney</div><div class="tl-desc">Best AI image generation for creatives.</div></div><span class="tl-badge badge-paid">Paid</span></a>
+    <a class="tl-card" href="https://runway.ml" target="_blank"><div class="tl-icon" style="background:rgba(232,97,74,.15);">🎥</div><div class="tl-info"><div class="tl-name">Runway</div><div class="tl-desc">AI video generation for content creators.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://www.canva.com/ai" target="_blank"><div class="tl-icon" style="background:rgba(0,196,204,.15);">🖼️</div><div class="tl-info"><div class="tl-name">Canva AI</div><div class="tl-desc">Design + AI magic in one place. Perfect for brands.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://elevenlabs.io" target="_blank"><div class="tl-icon" style="background:rgba(245,197,24,.12);">🔊</div><div class="tl-info"><div class="tl-name">ElevenLabs</div><div class="tl-desc">AI voice cloning & text‑to‑speech for creators.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+    <a class="tl-card" href="https://www.make.com" target="_blank"><div class="tl-icon" style="background:rgba(108,99,255,.15);">🔗</div><div class="tl-info"><div class="tl-name">Make</div><div class="tl-desc">Automate AI workflows without code. For founders.</div></div><span class="tl-badge badge-both">Free + Paid</span></a>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENT SECTION -->
+<div class="announcement">
+  <h2>🚀 Elevate Your AI Journey – Project Coming Soon!</h2>
+  <p>We're cooking up the next big thing for AI Engineers. Stay tuned – sign up for early access and be the first to test the ultimate Prompt Mastery platform.</p>
+  <form id="waitlist-form">
+    
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-name">The Elevated James · Elevated Designs Agency</div>
+  <p>Hack AI's Heart Webinar · Elevated Minds Network</p>
+  <p style="margin-top:6px;">tijwokjames211@gmail.com &nbsp;·&nbsp; +91 8968946153</p>
+
+  <!-- SOCIAL LINKS – replace YOUR_… with real URLs -->
+  <div class="footer-social">
+
+        <a href="https://www.instagram.com/tijwokjames/r" target="_blank">Instagram</a>
+                <a href="https://www.instagram.com/theelevateddesigner_/" target="_blank">Brand</a>
+    <a href="https://wa.me/message/WKH2NOXFF5XID1  " target="_blank">LinkedIn</a>
+    <a href="mailto:tijwokjames211@gmail.com" target="_blank">Email</a>
+        <a href="tel:+918968946153" target="_blank">Phone Number</a>
+
+   
+
+  </div>
+</footer>
+
+<script>
+/* --------------------------------------------------------------
+   COPY PROMPT + TOAST (original functionality – unchanged)
+   -------------------------------------------------------------- */
+function copyPrompt(id,btn){
+  const el=document.getElementById(id);
+  const text=el.innerText||el.textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML;
+    btn.innerHTML='✓ Copied!';
+    btn.classList.add('copied');
+    showToast();
+    setTimeout(()=>{btn.innerHTML=orig;btn.classList.remove('copied');},2200);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=el.innerText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.innerHTML='✓ Copied!';
+    btn.classList.add('copied');
+    showToast();
+    setTimeout(()=>{btn.innerHTML='📋 Copy Prompt';btn.classList.remove('copied');},2200);
+  });
+}
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* --------------------------------------------------------------
+   INTERACTIVE PROMPT PLAYGROUND
+   -------------------------------------------------------------- */
+function initPromptInteractions(){
+  const boxes=document.querySelectorAll('.prompt-box');
+  boxes.forEach(box=>{
+    const id=box.id;
+    // Find all <span class="bracket">[something]</span> occurrences
+    const placeholderHTML = box.innerHTML;
+    const regex = /<span class="bracket">\[([^\]]+)\]<\/span>/g;
+    let match, placeholders=[];
+    while((match=regex.exec(placeholderHTML)) placeholders.push(match[1]);
+    if(!placeholders.length) return;
+
+    // Build the input form
+    const form=document.createElement('div');
+    form.className='placeholder-form';
+    placeholders.forEach(ph=>{
+      const label=document.createElement('label');
+      label.textContent=ph;
+      const input=document.createElement('input');
+      input.type='text';
+      input.dataset.pholder=ph;
+      input.dataset.promptId=id;
+      label.appendChild(input);
+      form.appendChild(label);
+    });
+    const genBtn=document.createElement('button');
+    genBtn.type='button';
+    genBtn.textContent='Generate Prompt';
+    genBtn.className='gen-btn';
+    genBtn.onclick=()=>generatePrompt(id);
+    form.appendChild(genBtn);
+    // Insert after the prompt-box (but before copy row)
+    box.parentNode.insertBefore(form, box.nextSibling);
+  });
+}
+function generatePrompt(id){
+  const box=document.getElementById(id);
+  const original=box.getAttribute('data-original') || box.innerHTML;
+  if(!box.getAttribute('data-original')) box.setAttribute('data-original',original);
+  const inputs=document.querySelectorAll(`input[data-prompt-id="${id}"]`);
+  let result=original;
+  inputs.forEach(inp=>{
+    const ph=inp.dataset.pholder;
+    const val=inp.value.trim() || `[${ph}]`;
+    const spanReg=new RegExp(`<span class="bracket">\\[${ph}\\]</span>`);
+    result=result.replace(spanReg, `<span class="filled">${val}</span>`);
+  });
+  // Show generated prompt
+  let genDiv=document.getElementById(`generated-${id}`);
+  if(!genDiv){
+    genDiv=document.createElement('div');
+    genDiv.id=`generated-${id}`;
+    genDiv.className='generated-prompt';
+    box.parentNode.insertBefore(genDiv, box.nextSibling);
+  }
+  genDiv.innerHTML=result;
+  // Add (or re‑attach) a "Mock Output" button
+  let mockBtn=document.getElementById(`mock-btn-${id}`);
+  if(!mockBtn){
+    mockBtn=document.createElement('button');
+    mockBtn.type='button';
+    mockBtn.textContent='💡 Mock Output';
+    mockBtn.id=`mock-btn-${id}`;
+    mockBtn.className='gen-btn';
+    mockBtn.style.marginTop='8px';
+    mockBtn.onclick=()=>generateMock(id);
+    genDiv.appendChild(mockBtn);
+  }
+}
+function generateMock(id){
+  const outputs=[
+    "✅ Sample response: The AI would provide a concise answer based on your prompt here.",
+    "💡 Example output: This is how the model might respond in the requested format.",
+    "⚙️ Mock result: <em>“Your filled‑in prompt” → AI would output the requested content.</em>"
+  ];
+  const i=Math.floor(Math.random()*outputs.length);
+  let mockDiv=document.getElementById(`mock-${id}`);
+  if(!mockDiv){
+    mockDiv=document.createElement('div');
+    mockDiv.id=`mock-${id}`;
+    mockDiv.className='mock-output';
+    const genDiv=document.getElementById(`generated-${id}`);
+    genDiv.parentNode.insertBefore(mockDiv, genDiv.nextSibling);
+  }
+  mockDiv.innerHTML=outputs[i];
+}
+
+/* --------------------------------------------------------------
+   WAITLIST FORM (simple client‑side toast)
+   -------------------------------------------------------------- */
+function initWaitlist(){
+  const form=document.getElementById('waitlist-form');
+  if(!form) return;
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const email=form.querySelector('input').value.trim();
+    if(email){
+      showToast(`✅ Thanks! We'll let you know at ${email}`);
+      form.reset();
+    }
+  });
+}
+
+/* --------------------------------------------------------------
+   INITIALISATION
+   -------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded',()=>{
+  initPromptInteractions();
+  initWaitlist();
+});
+</script>
+
+</body>
+</html>
